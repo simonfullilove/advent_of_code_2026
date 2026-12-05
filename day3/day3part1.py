@@ -1,5 +1,5 @@
 rows = open('input').read().split()
-total_width = len(rows)
+total_width = len(rows[0])
 res = 0
 
 for cur_row_index in range(total_width):
