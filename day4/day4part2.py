@@ -13,8 +13,7 @@ for i in range(len(s)):
     else:
         match_string_full = s
 
-    # Until a match is proven to be impossible, compare the test string to each subsequent slice of equal length in the
-    # full input string
+    # Until match is proven impossible, compare test string to each subsequent slice of equal length in the input
     match_possible = True
     for n in range(len(match_string_full) // slice_len):
         if not match_possible:
@@ -25,19 +24,20 @@ for i in range(len(s)):
         # Find next slice to match against
         slice_to_match = match_string_full[n * slice_len:(n * slice_len) + slice_len]
 
-        # Compare each character of the test string to each character of the slice
+        # Compare each character of test string to each character of slice
         for x in range(len(test_str)):
             if test_str[x] == slice_to_match[x]:
                 continue
             if slice_to_match[x] == '?':
                 continue
-            # If test string character is a ? but slice character has a real character, update test string to replace
-            # the ? with the real character and continue
+
+            # If test str char is '?' but slice char is real character, update test str to replace '?' with real char
             if test_str[x] == '?' and slice_to_match[x] != '?':
                 test_str_copy = list(test_str)
                 test_str_copy[x] = slice_to_match[x]
                 test_str = ''.join(test_str_copy)
                 continue
+
             # Match impossible if reached - break and test with next slice length
             else:
                 match_possible = False
